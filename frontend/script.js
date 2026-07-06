@@ -1,4 +1,4 @@
-const API_BASE = 'http://localhost:8000';
+const API_BASE = window.location.origin;
 let token = localStorage.getItem('access_token') || '';
 
 function showOutput(title, data) {
@@ -38,8 +38,8 @@ async function requestJson(url, options = {}) {
 
 async function checkHello() {
   try {
-    const data = await requestJson(`${API_BASE}/`);
-    showOutput('GET /', data);
+    const data = await requestJson(`${API_BASE}/api/hello`);
+    showOutput('GET /api/hello', data);
     setStatus('Успешно получен ответ от API', true);
   } catch (error) {
     showOutput('Ошибка', error.message);
