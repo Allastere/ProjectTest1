@@ -8,12 +8,23 @@
 </head>
 <body>
   <div class="container">
-    <h1>FastAPI demo</h1>
-    <p class="subtitle">Интерактивный интерфейс для работы с API</p>
+    <div class="hero">
+      <div>
+        <h1>FastAPI demo</h1>
+        <p class="subtitle">Простой и понятный интерфейс для работы с API</p>
+      </div>
+      <div class="hero-badge">Бэкенд + фронтенд в одном приложении</div>
+    </div>
+
+    <div class="card">
+      <h2>Состояние входа</h2>
+      <div id="auth-state" class="auth-state">Вы пока не авторизованы</div>
+      <div id="auth-badge" class="badge neutral">Ожидание</div>
+    </div>
 
     <div class="card">
       <h2>Проверка API</h2>
-      <button onclick="checkHello()">Получить /</button>
+      <button onclick="checkHello()">Получить /api/hello</button>
     </div>
 
     <div class="card">

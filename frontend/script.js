@@ -1,8 +1,21 @@
 const API_BASE = window.location.origin;
 let token = localStorage.getItem('access_token') || '';
 
-function showOutput(title, data) {
+function showOutput(title, data, isFriendly = false) {
   const output = document.getElementById('output');
+
+  if (isFriendly) {
+    output.innerHTML = `
+      <div class="success-box">
+        <h3>${title}</h3>
+        <p>${data.message}</p>
+        <div class="token-chip">${data.badge}</div>
+        <p>${data.details}</p>
+      </div>
+    `;
+    return;
+  }
+
   output.innerHTML = `<h3>${title}</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
 }
 
@@ -13,7 +26,20 @@ function setStatus(message, isSuccess = true) {
 }
 
 function updateTokenUI() {
-  const label = token ? 'Токен сохранён' : 'Токен не сохранён';
+  const authState = document.getElementById('auth-state');
+  const authBadge = document.getElementById('auth-badge');
+
+  if (token) {
+    authState.textContent = 'Вы вошли в систему. Можно работать с защищёнными запросами.';
+    authBadge.textContent = 'Авторизован';
+    authBadge.className = 'badge success';
+  } else {
+    authState.textContent = 'Вы пока не авторизованы';
+    authBadge.textContent = 'Ожидание';
+    authBadge.className = 'badge neutral';
+  }
+
+  const label = token ? 'Токен сохранён и готов к использованию' : 'Токен не сохранён';
   setStatus(label, Boolean(token));
 }
 
@@ -82,8 +108,13 @@ async function loginUser() {
 
     token = data.access_token;
     localStorage.setItem('access_token', token);
-    showOutput('POST /login', data);
-    setStatus('Вход выполнен успешно', true);
+    updateTokenUI();
+    showOutput('Вход выполнен успешно', {
+      message: 'Добро пожаловать! Сессия активна, а токен сохранён в браузере для дальнейших запросов.',
+      badge: 'Токен сохранён',
+      details: 'Теперь можно получить посты или создать новый пост.'
+    }, true);
+    setStatus('Вход выполнен успешно. Можно работать с защищёнными запросами.', true);
   } catch (error) {
     showOutput('Ошибка входа', error.message);
     setStatus(error.message, false);
@@ -94,7 +125,11 @@ function clearToken() {
   token = '';
   localStorage.removeItem('access_token');
   updateTokenUI();
-  showOutput('Токен', 'Токен удалён');
+  showOutput('Выход', {
+    message: 'Сессия завершена. Токен удалён из браузера.',
+    badge: 'Не авторизован',
+    details: 'Вы можете снова войти в систему.'
+  }, true);
 }
 
 async function getUserById() {
