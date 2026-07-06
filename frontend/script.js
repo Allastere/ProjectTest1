@@ -1,22 +1,61 @@
 const API_BASE = window.location.origin;
 let token = localStorage.getItem('access_token') || '';
 
+function renderCard(title, body) {
+  return `
+    <div class="result-card">
+      <h3>${title}</h3>
+      <div class="result-body">${body}</div>
+    </div>
+  `;
+}
+
+function formatValue(value) {
+  if (value === null || value === undefined) return '—';
+  if (typeof value === 'object') {
+    return `<pre>${JSON.stringify(value, null, 2)}</pre>`;
+  }
+  return String(value);
+}
+
 function showOutput(title, data, isFriendly = false) {
   const output = document.getElementById('output');
 
   if (isFriendly) {
-    output.innerHTML = `
+    output.innerHTML = renderCard(title, `
       <div class="success-box">
-        <h3>${title}</h3>
         <p>${data.message}</p>
         <div class="token-chip">${data.badge}</div>
         <p>${data.details}</p>
       </div>
-    `;
+    `);
     return;
   }
 
-  output.innerHTML = `<h3>${title}</h3><pre>${JSON.stringify(data, null, 2)}</pre>`;
+  if (Array.isArray(data)) {
+    const items = data.map(item => {
+      if (typeof item === 'object' && item !== null) {
+        const fields = Object.entries(item)
+          .map(([key, value]) => `<div class="field"><span>${key}</span><div>${formatValue(value)}</div></div>`)
+          .join('');
+        return `<div class="item-card">${fields}</div>`;
+      }
+      return `<div class="item-card">${formatValue(item)}</div>`;
+    }).join('');
+
+    output.innerHTML = renderCard(title, items);
+    return;
+  }
+
+  if (data && typeof data === 'object') {
+    const fields = Object.entries(data)
+      .map(([key, value]) => `<div class="field"><span>${key}</span><div>${formatValue(value)}</div></div>`)
+      .join('');
+    output.innerHTML = renderCard(title, fields);
+    return;
+  }
+
+  output.innerHTML = renderCard(title, `<div class="plain-value">${formatValue(data)}</div>`);
 }
 
 function setStatus(message, isSuccess = true) {

@@ -123,12 +123,63 @@ button.secondary {
 
 .output {
   margin-top: 16px;
-  background: #111827;
-  color: #f9fafb;
+  background: #f8fafc;
+  color: #111827;
   padding: 14px;
   border-radius: 12px;
-  white-space: pre-wrap;
   overflow-x: auto;
+}
+
+.result-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.result-card h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.result-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.field span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.field div,
+.plain-value,
+.item-card {
+  font-size: 14px;
+  color: #111827;
+  word-break: break-word;
+}
+
+.item-card {
+  padding: 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
 }
 
 .success-box {
